@@ -120,8 +120,8 @@
             <div class="about-prose">
                 <p>
                     I am a first-year Computer Science student at <strong>IIIT Naya Raipur (Class of 2030)</strong>. I
-                    build software with AI-assisted workflows, and so far that has produced a Rust/Tauri desktop app
-                    and a FastAPI/React campus grievance platform.
+                    build software with AI-assisted workflows, and so far that has produced a Rust/Tauri desktop app,
+                    a FastAPI/React campus grievance platform, and an AI-assisted root-cause analysis copilot.
                 </p>
                 <p>
                     My approach is to plan the architecture first, break features into small, well-defined tasks, and
@@ -150,7 +150,7 @@
             <div class="section-header">
                 <span class="section-kicker">02. WORK</span>
                 <h2 class="section-title">Projects</h2>
-                <p class="section-subtitle">A desktop app and a full-stack web platform, built by directing AI agents and verified with hands-on testing.</p>
+                <p class="section-subtitle">A desktop app, a full-stack web platform, and an AI-assisted analysis tool, built by directing AI agents and verified with hands-on testing.</p>
             </div>
 
             <div class="projects-stack">
@@ -227,7 +227,42 @@
                     
                 </div>
             
-                <!-- Project 2: SmartComplaintHandler -->
+                <!-- Project 2: RCA Copilot -->
+                <div class="stacked-project-card" style="display:block;">
+                    <div class="card-text-side">
+                        <div class="card-meta">
+                            <span class="badge-accent">AI WORKFLOW • STUDENT PROJECT</span>
+                            <span class="badge-sub">FastAPI • LangGraph • React • PostgreSQL • Groq</span>
+                        </div>
+                        <h3 class="card-title">RCA Copilot</h3>
+                        <p class="card-summary">
+                            An AI copilot for investigating quality incidents in pharmaceutical API manufacturing. Give it an incident memo, a PDF or an email and it drafts the investigation record: batch context, a 5 Whys chain, a 6M fishbone, a suggested root cause, missing evidence and a CAPA plan. I designed the rule it is built around and directed AI agents to build it: the AI proposes, code validates, a person decides.
+                        </p>
+                        <div class="subsystems-grid">
+                            <div class="subsystem-item">
+                                <span class="subsystem-title">Human Sign-Off</span>
+                                <p>The AI never confirms, signs or approves anything. The root cause is always shown as "most likely", and only a person can mark it as the actual cause before the record is saved.</p>
+                            </div>
+                            <div class="subsystem-item">
+                                <span class="subsystem-title">Repeatable Ingestion</span>
+                                <p>Accepts PDFs, pasted text and .eml emails. Text is extracted without AI and split into numbered passages, so every drafted field can link back to the passage it came from.</p>
+                            </div>
+                            <div class="subsystem-item">
+                                <span class="subsystem-title">Audit Trail</span>
+                                <p>A hash-chained log records every change and whether the AI or a person made it, and every edit is versioned and can be undone.</p>
+                            </div>
+                            <div class="subsystem-item">
+                                <span class="subsystem-title">Honest Limits</span>
+                                <p>Built as a learning project with fictional sample data. It is not a validated GxP system, and AI output varies between runs, so human review is essential.</p>
+                            </div>
+                        </div>
+                        <div class="card-tags">
+                            <span>FastAPI</span><span>LangGraph</span><span>React</span><span>Redux</span><span>PostgreSQL</span><span>Groq</span><span>Server-Sent Events</span><span>Docker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: SmartComplaintHandler -->
                 <div class="stacked-project-card" style="display:block;">
                     <div class="card-text-side">
                         <div class="card-meta">
@@ -443,6 +478,7 @@
                         <span class="skill-pill">JavaScript & TypeScript (Basics)</span>
                         <span class="skill-pill">HTML5 & CSS3</span>
                         <span class="skill-pill">Linux & Bash Scripting</span>
+                        <span class="skill-pill">Verilog &amp; Vivado (Course Labs)</span>
                     </div>
                 </div>
 
@@ -461,6 +497,7 @@
                         <span class="skill-pill">FastAPI, SQLAlchemy &amp; pytest</span>
                         <span class="skill-pill">SQLite (WAL Mode) &amp; PostgreSQL</span>
                         <span class="skill-pill">Docker Compose</span>
+                        <span class="skill-pill">LangGraph &amp; LLM APIs (Groq)</span>
                         <span class="skill-pill">REST APIs, JSON &amp; JWT</span>
                         <span class="skill-pill">Vercel Deployment</span>
                     </div>
@@ -573,7 +610,23 @@
             </div>
 
             <div class="timeline-container">
-                                <!-- Timeline Item: Smart India Hackathon -->
+                <!-- Timeline Item: Cipher Chase CTF -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="t-meta">
+                            <span class="badge-accent"
+                                style="color: var(--emerald); background: rgba(16, 185, 129, 0.1);">CTF</span>
+                            <span class="t-date">Nov 2026</span>
+                        </div>
+                        <h3 class="t-company">Cipher Chase CTF, Synergy 2026 (IIIT Bangalore) — 3rd Place</h3>
+                        <p class="t-desc">
+                            Placed <strong>3rd</strong> in a 24-hour, 24-challenge CTF run by Zense at IIIT Bangalore, and was one of <strong>8 teams</strong> to solve the final multi-stage cryptography challenge. In the final challenge I traced a failed AES key derivation to a single OSINT answer that the platform accepted but the author's script spelled differently.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item: Smart India Hackathon -->
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-card">
