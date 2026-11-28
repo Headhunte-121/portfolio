@@ -150,71 +150,52 @@
             <div class="section-header">
                 <span class="section-kicker">02. WORK</span>
                 <h2 class="section-title">Projects</h2>
-                <p class="section-subtitle">A desktop app, a full-stack web platform, and an AI-assisted analysis tool, built by directing AI agents and verified with hands-on testing.</p>
+                <p class="section-subtitle">Personal, student and team projects, built by directing AI agents and checked with hands-on testing. Source for each is on GitHub.</p>
             </div>
 
             <div class="projects-stack">
-                <!-- Project 1: WatchMark -->
+                <!-- Project 1: Latch -->
                 <div class="stacked-project-card" style="display:block;">
                     <div class="card-text-side">
                         <div class="card-meta">
-                            <span class="badge-accent">FEATURED • DESKTOP APP</span>
-                            <span class="badge-sub">Tauri v2 • Rust • React 19 • TMDb API • SQLite</span>
+                            <span class="badge-accent">FEATURED &bull; EARLY PROTOTYPE</span>
+                            <span class="badge-sub">Python &bull; Flask &bull; Ollama &bull; Model Context Protocol</span>
                         </div>
-                        <h3 class="card-title">WatchMark</h3>
-                        
+                        <h3 class="card-title">Latch</h3>
                         <p class="card-summary">
-                            A native Windows desktop media organizer and VLC companion. I designed the architecture and directed AI coding agents to build it feature by feature. Point it at a local video library and it fetches TMDb metadata, organizes seasons and episodes, and tracks watch progress through VLC, with no background service, 0.0% idle CPU, and a 15.1 MB idle RAM footprint.
+                            A local coding assistant that asks before it changes anything. It connects a model running on your own computer through Ollama to one project folder, where it can read, search and propose edits. It is early and experimental, and works for simple tasks with a small model.
                         </p>
-
                         <div class="subsystems-grid">
                             <div class="subsystem-item">
-                                <span class="subsystem-title">TMDb Metadata Sync</span>
-                                <p>Matches local files with official titles, artwork, episode overviews, and release dates through the TMDb API, with exponential-backoff retries and local image caching.</p>
+                                <span class="subsystem-title">Approval-Gated Edits</span>
+                                <p>Each proposed change is shown as a unified diff with Apply and Reject. Nothing is written until you approve it.</p>
                             </div>
                             <div class="subsystem-item">
-                                <span class="subsystem-title">VLC Integration</span>
-                                <p>Tracks watch progress over a loopback-only HTTP interface with no background service, and marks an episode completed at 90% watched.</p>
+                                <span class="subsystem-title">Workspace Confinement</span>
+                                <p>File tools stay inside the chosen folder, blocking path traversal and symlink or Windows junction escapes.</p>
                             </div>
                             <div class="subsystem-item">
-                                <span class="subsystem-title">Rust and Tauri Architecture</span>
-                                <p>Built on Tauri v2 and Rust rather than an Electron wrapper, with a 15.1 MB idle RAM footprint and fast startup.</p>
+                                <span class="subsystem-title">MCP From the Spec</span>
+                                <p>A Model Context Protocol client, host and server written without an MCP library: JSON-RPC 2.0 over stdio, protocol 2026-07-28 with a fallback to the older handshake.</p>
                             </div>
                             <div class="subsystem-item">
-                                <span class="subsystem-title">Offline SQLite Storage</span>
-                                <p>SQLite in WAL mode with versioned migrations and verified local backups. All viewing history and library data stays on the device.</p>
+                                <span class="subsystem-title">Tool Consent</span>
+                                <p>Child processes get only an allowlisted set of environment variables, server hints such as read-only are not trusted, and an approved tool call is claimed atomically so it runs once.</p>
                             </div>
                             <div class="subsystem-item">
-                                <span class="subsystem-title">Performance Profiling</span>
-                                <p>Profiled the live build on physical hardware and fixed an idle GPU leak, taking it from 70.3% to 0.0%, while keeping smooth windowing across a library of 1,000+ titles.</p>
+                                <span class="subsystem-title">Local Web Guards</span>
+                                <p>Host and Origin checks block DNS rebinding and cross-site requests, and model output is sanitized with DOMPurify.</p>
                             </div>
                             <div class="subsystem-item">
-                                <span class="subsystem-title">Range-Based Video Streaming</span>
-                                <p>A custom URI scheme serves local video in 1 MB Range chunks instead of loading whole files into memory.</p>
+                                <span class="subsystem-title">Known Limits</span>
+                                <p>No conversation memory or login yet, an old proposal can overwrite a newer edit, and files such as .env in the chosen folder can be read by the model.</p>
                             </div>
-                        </div>
-
-                        <div class="card-stats-row">
-                            <div class="stat-pill"><span class="text-cyan">15.1 MB</span> Idle RAM</div>
-                            <div class="stat-pill"><span class="text-purple">0.0%</span> Background CPU</div>
-                            <div class="stat-pill"><span class="text-emerald">TMDb API</span> Metadata</div>
-                            <div class="stat-pill"><span class="text-orange">Local-First</span> Offline SQLite</div>
-                            <div class="stat-pill"><span class="text-emerald">90</span> Automated Rust Tests</div>
                         </div>
                         <div class="card-tags">
-                            <span>Tauri v2</span><span>Rust</span><span>React 19</span><span>TypeScript</span><span>TMDb API</span><span>SQLite WAL</span><span>VLC Telemetry</span><span>Performance Profiling</span>
+                            <span>Python</span><span>Flask</span><span>SQLAlchemy</span><span>Ollama</span><span>MCP</span><span>pytest</span>
                         </div>
                         <div class="card-actions">
-                            <a href="https://github.com/Headhunte-121/Watchmark/releases" target="_blank"
-                                rel="noopener" class="btn-card-primary">
-                                <span>Download for Windows (.exe)</span>
-                                <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                        d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
-                                        clip-rule="evenodd" />
-                                </svg>
-                            </a>
-                            <a href="https://github.com/Headhunte-121/Watchmark" target="_blank" rel="noopener"
+                            <a href="https://github.com/Headhunte-121/latch" target="_blank" rel="noopener"
                                 class="btn-card-link">
                                 <span>View Source on GitHub</span>
                                 <svg width="14" height="24" viewBox="0 0 24 24" fill="currentColor">
@@ -224,9 +205,8 @@
                             </a>
                         </div>
                     </div>
-                    
                 </div>
-            
+
                 <!-- Project 2: RCA Copilot -->
                 <div class="stacked-project-card" style="display:block;">
                     <div class="card-text-side">
@@ -326,7 +306,80 @@
                     </div>
                 </div>
 
-                <!-- Project 4: SmartComplaintHandler -->
+                <!-- Project 4: WatchMark -->
+                <div class="stacked-project-card" style="display:block;">
+                    <div class="card-text-side">
+                        <div class="card-meta">
+                            <span class="badge-accent">DESKTOP APP</span>
+                            <span class="badge-sub">Tauri v2 • Rust • React 19 • TMDb API • SQLite</span>
+                        </div>
+                        <h3 class="card-title">WatchMark</h3>
+                        
+                        <p class="card-summary">
+                            A native Windows desktop media organizer and VLC companion. I designed the architecture and directed AI coding agents to build it feature by feature. Point it at a local video library and it fetches TMDb metadata, organizes seasons and episodes, and tracks watch progress through VLC, with no server, no account and no background service.
+                        </p>
+
+                        <div class="subsystems-grid">
+                            <div class="subsystem-item">
+                                <span class="subsystem-title">TMDb Metadata Sync</span>
+                                <p>Matches local files with official titles, artwork, episode overviews, and release dates through the TMDb API, with exponential-backoff retries and local image caching.</p>
+                            </div>
+                            <div class="subsystem-item">
+                                <span class="subsystem-title">VLC Integration</span>
+                                <p>Tracks watch progress over a loopback-only HTTP interface with no background service, and marks an episode completed at 90% watched.</p>
+                            </div>
+                            <div class="subsystem-item">
+                                <span class="subsystem-title">Rust and Tauri Architecture</span>
+                                <p>Built on Tauri v2 and Rust rather than an Electron wrapper; the Windows installer is 4.6 MB.</p>
+                            </div>
+                            <div class="subsystem-item">
+                                <span class="subsystem-title">Offline SQLite Storage</span>
+                                <p>SQLite in WAL mode with versioned migrations and verified local backups. All viewing history and library data stays on the device.</p>
+                            </div>
+                            <div class="subsystem-item">
+                                <span class="subsystem-title">Performance Profiling</span>
+                                <p>Profiled the live build on physical hardware and cut idle GPU use from about 70% to 0&ndash;1% by removing a blur-heavy background animation.</p>
+                            </div>
+                            <div class="subsystem-item">
+                                <span class="subsystem-title">Range-Based Video Streaming</span>
+                                <p>A custom URI scheme serves local video in 1 MB Range chunks instead of loading whole files into memory.</p>
+                            </div>
+                        </div>
+
+                        <div class="card-stats-row">
+                            <div class="stat-pill"><span class="text-cyan">4.6 MB</span> Installer</div>
+                            <div class="stat-pill"><span class="text-purple">~20 ms</span> Play Response</div>
+                            <div class="stat-pill"><span class="text-emerald">TMDb API</span> Metadata</div>
+                            <div class="stat-pill"><span class="text-orange">Local-First</span> Offline SQLite</div>
+                            <div class="stat-pill"><span class="text-emerald">90</span> Automated Rust Tests</div>
+                        </div>
+                        <div class="card-tags">
+                            <span>Tauri v2</span><span>Rust</span><span>React 19</span><span>TypeScript</span><span>TMDb API</span><span>SQLite WAL</span><span>VLC Telemetry</span><span>Performance Profiling</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/Headhunte-121/Watchmark/releases" target="_blank"
+                                rel="noopener" class="btn-card-primary">
+                                <span>Download for Windows (.exe)</span>
+                                <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                            <a href="https://github.com/Headhunte-121/Watchmark" target="_blank" rel="noopener"
+                                class="btn-card-link">
+                                <span>View Source on GitHub</span>
+                                <svg width="14" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <!-- Project 5: SmartComplaintHandler -->
                 <div class="stacked-project-card" style="display:block;">
                     <div class="card-text-side">
                         <div class="card-meta">
@@ -476,7 +529,7 @@
                     </p>
                     <div class="pipeline-example-box">
                         <span class="pipeline-example-label">In WatchMark</span>
-                        <p>Automated tests passed, but testing the live build on physical hardware showed the idle window using <strong>70.3% GPU</strong> in Windows Task Manager. I traced it in DevTools to an infinite CSS scale animation behind a blurred surface and brought idle GPU use down to <strong>0.0%</strong>. I also found VLC resetting progress to 0 at the end credits and added a 90% threshold so completed episodes stay marked as watched.</p>
+                        <p>Automated tests passed, but testing the live build on physical hardware showed the idle window using <strong>about 70% GPU</strong> in Windows Task Manager. I traced it in DevTools to an infinite CSS scale animation behind a blurred surface and brought idle GPU use down to <strong>0&ndash;1%</strong>. I also found VLC resetting progress to 0 at the end credits and added a 90% threshold so completed episodes stay marked as watched.</p>
                     </div>
                     
                 </div>
