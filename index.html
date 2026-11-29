@@ -347,10 +347,6 @@
                                 <span class="subsystem-title">Performance Profiling</span>
                                 <p>Profiled the live build on physical hardware and cut idle GPU use from about 70% to 0&ndash;1% by removing a blur-heavy background animation.</p>
                             </div>
-                            <div class="subsystem-item">
-                                <span class="subsystem-title">Range-Based Video Streaming</span>
-                                <p>A custom URI scheme serves local video in 1 MB Range chunks instead of loading whole files into memory.</p>
-                            </div>
                         </div>
 
                         <div class="card-stats-row">
@@ -449,10 +445,6 @@
                     <p class="pipeline-summary">
                         <strong>Verify against the spec:</strong> Generated code can leave placeholder comments, stubbed methods, or missing error handling. I review each change to confirm the feature is fully and correctly implemented.
                     </p>
-                    <div class="pipeline-example-box">
-                        <span class="pipeline-example-label">In WatchMark</span>
-                        <p>While reviewing the custom video player, I found that it loaded whole multi-gigabyte files into memory and left <code>// TODO</code> stubs for connection drops. I replaced this with 1 MB chunked Range streaming (<code>bytes=start-end</code>) and real error handling before merging.</p>
-                    </div>
                 </div>
 
                 <!-- Step 4: Hands-On QA & Defect Hunting -->
